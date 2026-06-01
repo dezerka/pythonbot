@@ -70,9 +70,9 @@ class SurveyModal(ui.Modal, title="📋 Анкета учасника"):
         )
 
         # Знайти канал "анкети"
-        survey_channel = discord.utils.get(interaction.guild.text_channels, name="📗вступ")
+        survey_channel = discord.utils.get(interaction.guild.text_channels, name="📗анкети")
         if not survey_channel:
-            logger.error("❌ Канал '📗вступ' не знайдено на сервері!")
+            logger.error("❌ Канал '📗анкети' не знайдено на сервері!")
             return
 
         # Знайти роль "Адмінка"
@@ -144,17 +144,17 @@ class Bot(discord.Client):
 bot = Bot()
 
 
-# ─── /setup-заявка — публікує гайд із кнопкою в канал "заявка" ───────────────
+# ─── /setup-вступ — публікує гайд із кнопкою в канал "вступ" ───────────────
 @bot.tree.command(
-    name="setup-заявка",
-    description="[Адмін] Опублікувати гайд із кнопкою в канал #заявка",
+    name="setup-вступ",
+    description="[Адмін] Опублікувати гайд із кнопкою в канал #вступ",
 )
 @app_commands.default_permissions(administrator=True)
 async def setup_apply(interaction: discord.Interaction):
-    apply_channel = discord.utils.get(interaction.guild.text_channels, name="заявка")
+    apply_channel = discord.utils.get(interaction.guild.text_channels, name="📗вступ")
     if not apply_channel:
         await interaction.response.send_message(
-            "❌ Канал 'заявка' не знайдено. Створи його і спробуй знову.",
+            "❌ Канал '📗вступ' не знайдено. Створи його і спробуй знову.",
             ephemeral=True,
         )
         return
