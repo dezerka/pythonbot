@@ -1,0 +1,15 @@
+[Unit]
+Description=Discord Bot Service
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i/pythonbot
+Environment="PATH=/home/%i/pythonbot/venv/bin"
+ExecStart=/home/%i/pythonbot/venv/bin/python /home/%i/pythonbot/discordbot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
